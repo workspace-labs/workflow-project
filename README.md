@@ -2,6 +2,8 @@
 
 ![The skill's own output: three real pages of a workflow PDF, the dark cover with every part on one path, the map from A to Z, and the board for one part](media/workflow-project-hero.png)
 
+![A workflow drawing itself: steps, three decisions with their Yes and No paths, the stops in red, then one order travelling from Customer to Review](media/workflow-project-alive.gif)
+
 **Understand a project first. Then hand over how it works, from A to Z.**
 
 An agent skill that makes a project's **workflow**: a clean, professional PDF showing who does what,
