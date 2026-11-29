@@ -1,6 +1,6 @@
 # workflow-project
 
-![The skill's own output: three real pages of a workflow PDF, the dark cover with every part on one path, the map from A to Z, and the board for one part](media/workflow-project-hero.png)
+![workflow project: understand a project first, then hand over how it works, from A to Z. A glass board with a small workflow: Customer, Shop, a decision In stock? with Yes to Review and No to Stops early](media/workflow-project-hero-v2.jpg)
 
 ![A workflow drawing itself: steps, three decisions with their Yes and No paths, the stops in red, then one order travelling from Customer to Review](media/workflow-project-alive.gif)
 
@@ -17,7 +17,7 @@ today's workflow first. Keep its JSON and PDF, then draw the workflow after the 
 The skill is the folder [`skills/workflow-project/`](skills/workflow-project/): its instructions,
 [`SKILL.md`](skills/workflow-project/SKILL.md), and its own drawing tool, so every agent draws the same PDF.
 
-**Version 0.6.0**
+**Version 0.6.1**
 
 ---
 

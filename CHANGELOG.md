@@ -3,6 +3,12 @@
 All notable changes to this project. The version is `VERSION` in
 `skills/workflow-project/scripts/workflow_tool/__init__.py`.
 
+## [0.6.1] - 2026-11-29
+
+### Changed
+
+- New README picture: a glass board with a small workflow (Customer, Shop, a decision with Yes and No, and an early stop). Only the version number changed in the skill.
+
 ## [0.6.0] - 2026-11-27
 
 ### Added
