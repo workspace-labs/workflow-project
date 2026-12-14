@@ -147,8 +147,8 @@ class ArabicDiagramsAreClean(InArabic, test_layout.CleanDiagrams):
                 yield name, diagram
 
 
-@unittest.skipUnless(pdf_words.AVAILABLE, "pdftotext is not installed")
 class ArabicPdf(unittest.TestCase):
+    @unittest.skipUnless(pdf_words.AVAILABLE, pdf_words.UNAVAILABLE_REASON)
     def test_it_draws_and_no_word_overlaps_or_leaves_the_page(self):
         with tempfile.TemporaryDirectory() as folder:
             for name, path in ARABIC.items():
@@ -160,6 +160,7 @@ class ArabicPdf(unittest.TestCase):
                     self.assertEqual(len(pdf_words.pages(out)), SAME_PAGES_AS[name])
                     self.assertEqual(pdf_words.problems(out, trim=INK), [])
 
+    @unittest.skipUnless(pdf_words.AVAILABLE, pdf_words.UNAVAILABLE_REASON)
     def test_the_page_is_mirrored_and_latin_words_are_not(self):
         with tempfile.TemporaryDirectory() as folder:
             arabic, english = os.path.join(folder, "ar.pdf"), os.path.join(folder, "en.pdf")
@@ -185,6 +186,7 @@ class ArabicPdf(unittest.TestCase):
         streams = test_render._page_streams(data)
         self.assertEqual(test_render._text_shown_in(streams, b"F1"), 0, "some text fell back to Helvetica")
 
+    @unittest.skipUnless(pdf_words.AVAILABLE, pdf_words.UNAVAILABLE_REASON)
     def test_an_english_workflow_after_an_arabic_one_is_english(self):
         import test_render
         with tempfile.TemporaryDirectory() as folder:

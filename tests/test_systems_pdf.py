@@ -65,7 +65,7 @@ class SystemsPageRefusals(unittest.TestCase):
                     self.assertFalse(dest.exists())
 
 
-@unittest.skipUnless(pdf_words.AVAILABLE, "pdftotext is not installed")
+@unittest.skipUnless(pdf_words.AVAILABLE, pdf_words.UNAVAILABLE_REASON)
 class SystemsPdf(unittest.TestCase):
     def test_omitting_systems_preserves_every_page_and_word_of_all_five_examples(self):
         # Captured by rendering an isolated export of 505984a with its own unchanged CLI and assets.

@@ -97,7 +97,7 @@ class Refused(unittest.TestCase):
         self.assertRefused(data, 'node "submit": "lane" must be one of this part\'s lanes')
 
 
-@unittest.skipUnless(pdf_words.AVAILABLE, "pdftotext is not installed")
+@unittest.skipUnless(pdf_words.AVAILABLE, pdf_words.UNAVAILABLE_REASON)
 class AcceptedAndClean(unittest.TestCase):
     """Long but honest text is drawn, and every drawn word stays on the page and clear of the others."""
 

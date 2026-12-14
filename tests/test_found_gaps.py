@@ -143,7 +143,7 @@ def boxes_for(words, text, rtl):
     return []
 
 
-@unittest.skipUnless(pdf_words.AVAILABLE, "pdftotext is not installed")
+@unittest.skipUnless(pdf_words.AVAILABLE, pdf_words.UNAVAILABLE_REASON)
 class FoundGapsPdf(unittest.TestCase):
     def assert_lists_on_page(self, language, columns, *, last_page=False):
         rtl = language == "ar"

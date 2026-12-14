@@ -1,14 +1,28 @@
 """Where every word really landed in a finished PDF, read back with poppler's `pdftotext -bbox`.
 
 An independent check for review findings F02 and F03: it measures the drawn page, not the tool's own
-text measurements. Tests that need it are skipped where pdftotext is not installed.
+text measurements. Tests that need it are skipped where Poppler's pdftotext is not available.
 """
 
 import re
 import shutil
 import subprocess
 
-AVAILABLE = shutil.which("pdftotext") is not None
+def _poppler_available():
+    """Probe once at import, without files or waiting indefinitely for the command."""
+    command = shutil.which("pdftotext")
+    if command is None:
+        return False
+    try:
+        result = subprocess.run([command, "-v"], stdin=subprocess.DEVNULL,
+                                capture_output=True, timeout=5)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return result.returncode == 0 and b"poppler" in (result.stdout + result.stderr).lower()
+
+
+AVAILABLE = _poppler_available()
+UNAVAILABLE_REASON = "Poppler pdftotext with -bbox support is not available"
 _PAGE = re.compile(r'<page width="([\d.]+)" height="([\d.]+)">(.*?)</page>', re.S)
 # signed: a word that starts left of or above the page has a negative position, and must not be skipped
 _WORD = re.compile(r'<word xMin="(-?[\d.]+)" yMin="(-?[\d.]+)" xMax="(-?[\d.]+)" yMax="(-?[\d.]+)">(.*?)</word>')

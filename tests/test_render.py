@@ -72,7 +72,7 @@ class DatesStayEnglish(unittest.TestCase):
                 self.assertEqual(pages.nice_date("2026-09-25"), ENGLISH_DATE)
                 self.assertEqual(pages.nice_date("not-a-date"), "not-a-date")
 
-    @unittest.skipUnless(pdf_words.AVAILABLE, "pdftotext is not installed")
+    @unittest.skipUnless(pdf_words.AVAILABLE, pdf_words.UNAVAILABLE_REASON)
     def test_the_drawn_date_stays_english(self):
         source = os.path.join(support.EXAMPLES, "leave-request.json")
         for loc in ("fr_FR.UTF-8", "ar_AE.UTF-8"):
@@ -121,7 +121,7 @@ class WholePdf(unittest.TestCase):
         self.assertFalse(found["closing"])
         self.assertEqual(found["total"], 2 + len(project.parts))
 
-    @unittest.skipUnless(pdf_words.AVAILABLE, "pdftotext is not installed")
+    @unittest.skipUnless(pdf_words.AVAILABLE, pdf_words.UNAVAILABLE_REASON)
     def test_every_page_lies_sideways_and_the_cover_counts_the_pages(self):
         with tempfile.TemporaryDirectory() as folder:
             _, found, _ = build("building-permit", folder)

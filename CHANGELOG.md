@@ -3,6 +3,14 @@
 All notable changes to this project. The version is `VERSION` in
 `skills/workflow-project/scripts/workflow_tool/__init__.py`.
 
+## [0.6.2] - 2026-12-14
+
+### Fixed
+
+- PDF-text tests check for Poppler's `pdftotext` before using `-bbox`. Missing commands, Xpdf and
+  commands that fail or time out now skip those tests with a reason naming Poppler. The probe runs
+  once, waits at most five seconds and creates no temporary files. The drawing tool and look are unchanged.
+
 ## [0.6.1] - 2026-11-29
 
 ### Changed
