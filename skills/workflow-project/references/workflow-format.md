@@ -175,6 +175,10 @@ It never draws something messy. Each refusal is a numbered sentence saying what 
 - a lane that is not an actor, an empty lane, more than 5 lanes;
 - no start, a start that is not first, no end, a node nothing leads to, a loop with no way out;
 - a normal path (first answers) that goes back or finishes at a stop;
+- an answer with no clear space beside its decision on the board (shorten the answer or split the part);
+- people and roles that do not fit on the first map page. The message says how many people you
+  listed. Shorten the roles or names, or list fewer people. For example, use one entry for people
+  who do the same job. Part cards can continue on the next page.
 - words that do not fit their shape, or a part too long or too tall for one page (split it);
 - a single word too wide for where it is drawn: a lane name, a box, the strip under the board, the
   cover, the map or the footer (add a space, or shorten it);

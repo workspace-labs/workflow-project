@@ -14,6 +14,7 @@ import datetime
 import math
 
 from reportlab.lib.pagesizes import A4, landscape
+from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfgen.canvas import Canvas
 
 from . import language, paint, render_diagram, render_systems, systems_layout, theme
@@ -31,6 +32,7 @@ TITLE_SIZES = (25.5, 21.0, 18.0)
 LEDE = (theme.REGULAR, 11.0, 15.0)
 LEDE_W = FRAME_W - 120.0
 FOOTER = (theme.REGULAR, 8.2)
+FOOTER_BASELINE = 17.0
 WEBSITE = (theme.REGULAR, 8.6)
 FOOTER_ROOM = FRAME_W - 110.0       # the footer's left text, clear of "Page n of N"
 COVER_X = 39.0
@@ -39,6 +41,7 @@ COVER_SIZES = ((99.0, 1), (82.0, 1), (66.0, 1), (54.0, 2), (44.0, 2), (36.0, 3))
 PATH_MOST = 12                      # ponytail: the cover names up to 12 parts; a longer project keeps a plain cover
 CARD_GAP = 19.5
 ACTOR_GAP = 9.0
+ACTOR_BORDER = 0.8
 CLOSING_GAP = 36.0
 
 
@@ -163,8 +166,8 @@ def _inner_page(c, project, brand, number, total):
     _rail(c, brand, MARGIN_X, PAGE_W - MARGIN_X, PAGE_H - 33.0)
     c.setFillColor(theme.INK_SOFT)
     c.setFont(*FOOTER)
-    c.drawString(MARGIN_X, 17.0, _footer_text(project))
-    c.drawRightString(PAGE_W - MARGIN_X, 17.0, t("page_of", n=number, total=total))
+    c.drawString(MARGIN_X, FOOTER_BASELINE, _footer_text(project))
+    c.drawRightString(PAGE_W - MARGIN_X, FOOTER_BASELINE, t("page_of", n=number, total=total))
 
 
 def _heading_height(sub_lines):
@@ -321,9 +324,17 @@ def _plan_map(project):
                             'long words with spaces.' % (card["part"].number, _shown(card["part"].title)))
     rows = [cards[i:i + per_row] for i in range(0, len(cards), per_row)]
 
-    # cut the rows of cards into pages
-    first_room = (BODY_TOP - _heading_height(plan["sub"]) - 20.0 - sum(plan["actor_heights"])
-                  - ACTOR_GAP * len(plan["actor_rows"]) - 8.0 - 20.0 - BODY_BOTTOM - 6.0)
+    # Only part cards can move to the next map page. Check the last actor
+    # border against the footer before reserving any space for the parts.
+    actor_bottom = (BODY_TOP - _heading_height(plan["sub"]) - 20.0 - sum(plan["actor_heights"])
+                    - ACTOR_GAP * (len(plan["actor_rows"]) - 1))
+    if actor_bottom - ACTOR_BORDER / 2 <= FOOTER_BASELINE + pdfmetrics.getAscent(*FOOTER):
+        problems.append("The %d people and their roles do not fit on the first map page. "
+                        "Shorten the roles or names, or list fewer people. For example, "
+                        "use one entry for people who do the same job." % len(project.actors))
+
+    # cut the rows of part cards into pages
+    first_room = actor_bottom - ACTOR_GAP - 8.0 - 20.0 - BODY_BOTTOM - 6.0
     more_room = BODY_TOP - _heading_height([]) - 20.0 - BODY_BOTTOM - 6.0
     plan["pages"], room, used, page = [], first_room, 0.0, []
     for row in rows:
@@ -406,7 +417,7 @@ def _actor_card(c, x, top, width, height, names, roles, colour):
     c.rect(x, top - 3.2, width, 3.2, stroke=0, fill=1)
     c.restoreState()
     c.setStrokeColor(theme.LINE)
-    c.setLineWidth(0.8)
+    c.setLineWidth(ACTOR_BORDER)
     c.roundRect(x, top - height, width, height, 8.0, stroke=1, fill=0)
     y = _text(c, names, x + 11.0, top - 11.0, theme.BOLD, 11.0, 14.0, theme.INK)
     _text(c, roles, x + 11.0, y - 1.0, theme.REGULAR, 9.2, 12.4, theme.INK_SOFT)

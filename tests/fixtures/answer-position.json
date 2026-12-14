@@ -1,0 +1,89 @@
+{
+  "project": {
+    "name": "Decision review",
+    "summary": "A small workflow used by the tests.",
+    "actors": [
+      {
+        "name": "Customer",
+        "role": "Asks."
+      },
+      {
+        "name": "Office",
+        "role": "Answers."
+      },
+      {
+        "name": "Admin",
+        "role": "Checks."
+      }
+    ],
+    "date": "2026-12-14"
+  },
+  "parts": [
+    {
+      "title": "Ask and answer",
+      "lanes": [
+        "Admin",
+        "Customer",
+        "Office"
+      ],
+      "nodes": [
+        {
+          "id": "s",
+          "type": "start",
+          "title": "Begin",
+          "lane": "Customer"
+        },
+        {
+          "id": "p1",
+          "type": "step",
+          "title": "Check 1",
+          "lane": "Customer"
+        },
+        {
+          "id": "p2",
+          "type": "step",
+          "title": "Check 2",
+          "lane": "Customer"
+        },
+        {
+          "id": "p3",
+          "type": "step",
+          "title": "Check 3",
+          "lane": "Customer"
+        },
+        {
+          "id": "q",
+          "type": "decision",
+          "title": "Pass?",
+          "lane": "Customer",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "e"
+            },
+            {
+              "label": "No",
+              "to": "x"
+            },
+            {
+              "label": "Manual review",
+              "to": "p1"
+            }
+          ]
+        },
+        {
+          "id": "e",
+          "type": "end",
+          "title": "Done",
+          "lane": "Office"
+        },
+        {
+          "id": "x",
+          "type": "stop",
+          "title": "Wait",
+          "lane": "Admin"
+        }
+      ]
+    }
+  ]
+}

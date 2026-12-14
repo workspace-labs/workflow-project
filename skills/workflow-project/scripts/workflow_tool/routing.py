@@ -17,6 +17,7 @@ STUB_IN = 9.0         # and arrives straight for at least this long, so the arro
 CLEARANCE = 3.0       # how close a line may pass to a box
 ARROW_GAP = 3.0       # two different arrows never touch, cross, or run closer than this
 ANSWER_PAD, ANSWER_H = 4.0, 9.6      # a decision's answer sits in a small pill this much wider than its word
+ANSWER_GAP = 4.0      # room for another arrow's head and the answer outline
 SIDES = {"top": (0, -1), "bottom": (0, 1), "left": (-1, 0), "right": (1, 0)}
 
 # What a route costs. A decision's top, bottom and right belong to its answers, so an arrow entering
@@ -120,12 +121,11 @@ def _route_in_order(diagram, order):
         points, exit_side, entry_side = best
         used[edge.source].add(exit_side)
         used[edge.target].add(entry_side)
-        for a, b in zip(points, points[1:]):
-            segments.append((a, b))
         label_at = None
         if edge.label:
-            label_at, label_rect = _place_label(edge.label, points, exit_side, obstacles, segments)
-            obstacles["answer:%s:%s" % (edge.source, edge.branch)] = label_rect
+            label_at = _place_label(diagram, edge, points, exit_side, obstacles, segments)
+            obstacles["answer:%s:%s" % (edge.source, edge.branch)] = label_at.inflate(ANSWER_GAP)
+        segments.extend(zip(points, points[1:]))
         routed.append(Routed(edge, points, label_at))
     return routed
 
@@ -311,21 +311,40 @@ def _meets(a, b, c, d):
 
 # ---------------------------------------------------------------- a decision's answer label
 
-def _place_label(text, points, exit_side, obstacles, segments):
-    """The pill for an answer: on one side of the line, right where it leaves the decision. Of the two
-    sides, the one that covers less wins."""
+def _place_label(diagram, edge, points, exit_side, obstacles, segments):
+    """Keep the first clear position beside the line where it leaves the decision."""
+    source = diagram.placed[edge.source]
+    _, top, bottom = diagram.lanes[source.lane_index]
     font, size = theme.ANSWER
-    w, h = theme.width(text, font, size) + 2 * ANSWER_PAD, ANSWER_H
+    w, h = theme.width(edge.label, font, size) + 2 * ANSWER_PAD, ANSWER_H
     x, y = points[0]
     if exit_side == "right":
         options = [Rect(x + 3, y - 2 - h, x + 3 + w, y - 2), Rect(x + 3, y + 2, x + 3 + w, y + 2 + h)]
     else:
         y0 = y - 1.0 - h if exit_side == "top" else y + 1.0
         options = [Rect(x + 3, y0, x + 3 + w, y0 + h), Rect(x - 3 - w, y0, x - 3, y0 + h)]
-    best = None
+    # A vertical answer sits 1 pt from its own decision, inside the extra
+    # clearance reserved for arrows. Its flags are separate obstacles.
+    blocked = [source.rect if key == edge.source else box for key, box in obstacles.items()]
+    # The numbered circles and question marks extend past the top left corners.
+    for node in diagram.placed.values():
+        if node.shape == "box":
+            left, upper = node.rect.x0, node.rect.y0
+            blocked.append(Rect(left - 6, upper - 6, left + 12, upper + 12))
     for rect in options:
-        clashes = sum(1 for r in obstacles.values() if r.overlaps(rect))
-        clashes += sum(1 for a, b in segments if rect.hit_by(a, b))
-        if best is None or clashes < best[0]:
-            best = (clashes, rect)
-    return best[1], best[1]
+        # The lanes are inside the page. Leave the frame and lane rules clear.
+        if not (diagram.left <= rect.x0 and rect.x1 <= diagram.width - 1.0 and
+                top + 1.0 <= rect.y0 and rect.y1 <= bottom - 1.0):
+            continue
+        if any(box.overlaps(rect) for box in blocked):
+            continue
+        padded = rect.inflate(ANSWER_GAP)
+        if any(padded.hit_by(a, b) for a, b in segments):
+            continue
+        # Beside its own exit only the line and pill strokes need clearance.
+        beside = rect.inflate(1.6)
+        if not any(beside.hit_by(a, b) for a, b in zip(points, points[1:])):
+            return rect
+    raise RouteError('the decision "%s" has no clear space for the answer "%s". '
+                     'Move the decision earlier, shorten the answer, or split the part.'
+                     % (source.node.title, edge.label))

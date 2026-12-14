@@ -1,0 +1,118 @@
+{
+  "project": {
+    "name": "Office enquiries",
+    "summary": "A small workflow used by the tests.",
+    "actors": [
+      {
+        "name": "Customer",
+        "role": "Asks."
+      },
+      {
+        "name": "Office",
+        "role": "Answers."
+      },
+      {
+        "name": "Office 3",
+        "role": "Checks the incoming applications, verifies the contact details and confirms that the request is complete before passing all the documents to the next office for a final decision."
+      },
+      {
+        "name": "Office 4",
+        "role": "Checks the incoming applications, verifies the contact details and confirms that the request is complete before passing all the documents to the next office for a final decision."
+      },
+      {
+        "name": "Office 5",
+        "role": "Checks the incoming applications, verifies the contact details and confirms that the request is complete before passing all the documents to the next office for a final decision."
+      },
+      {
+        "name": "Office 6",
+        "role": "Checks the incoming applications, verifies the contact details and confirms that the request is complete before passing all the documents to the next office for a final decision."
+      },
+      {
+        "name": "Office 7",
+        "role": "Checks the incoming applications, verifies the contact details and confirms that the request is complete before passing all the documents to the next office for a final decision."
+      },
+      {
+        "name": "Office 8",
+        "role": "Checks the incoming applications, verifies the contact details and confirms that the request is complete before passing all the documents to the next office for a final decision."
+      },
+      {
+        "name": "Office 9",
+        "role": "Checks the incoming applications, verifies the contact details and confirms that the request is complete before passing all the documents to the next office for a final decision."
+      },
+      {
+        "name": "Office 10",
+        "role": "Checks the incoming applications, verifies the contact details and confirms that the request is complete before passing all the documents to the next office for a final decision."
+      },
+      {
+        "name": "Office 11",
+        "role": "Checks the incoming applications, verifies the contact details and confirms that the request is complete before passing all the documents to the next office for a final decision."
+      },
+      {
+        "name": "Office 12",
+        "role": "Checks the incoming applications, verifies the contact details and confirms that the request is complete before passing all the documents to the next office for a final decision."
+      },
+      {
+        "name": "Office 13",
+        "role": "Checks the incoming applications, verifies the contact details and confirms that the request is complete before passing all the documents to the next office for a final decision."
+      }
+    ],
+    "date": "2026-12-14"
+  },
+  "parts": [
+    {
+      "title": "Ask and answer",
+      "lanes": [
+        "Customer",
+        "Office"
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "type": "start",
+          "lane": "Customer",
+          "title": "Has a question"
+        },
+        {
+          "id": "ask",
+          "type": "step",
+          "lane": "Customer",
+          "title": "Sends the question"
+        },
+        {
+          "id": "ok",
+          "type": "decision",
+          "lane": "Office",
+          "title": "Clear?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "answer"
+            },
+            {
+              "label": "No",
+              "to": "stop"
+            }
+          ]
+        },
+        {
+          "id": "stop",
+          "type": "stop",
+          "lane": "Customer",
+          "title": "Asked to rewrite"
+        },
+        {
+          "id": "answer",
+          "type": "step",
+          "lane": "Office",
+          "title": "Sends the answer"
+        },
+        {
+          "id": "end",
+          "type": "end",
+          "lane": "Customer",
+          "title": "Has the answer"
+        }
+      ]
+    }
+  ]
+}

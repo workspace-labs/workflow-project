@@ -3,6 +3,16 @@
 All notable changes to this project. The version is `VERSION` in
 `skills/workflow-project/scripts/workflow_tool/__init__.py`.
 
+## [0.6.3] - 2026-12-14
+
+### Fixed
+
+- A decision could lose the end of an answer at the edge of the page. The tool now tries both
+  sides of the arrow. If neither has room, it names the decision and answer and explains what to change.
+- The last row of people could cover the map footer. If the cards do not fit on the first map page,
+  the tool now says how many people you listed. It suggests shorter roles or names and explains
+  how to list fewer people by grouping those who do the same job in one entry.
+
 ## [0.6.2] - 2026-12-14
 
 ### Fixed

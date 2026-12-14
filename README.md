@@ -17,7 +17,7 @@ today's workflow first. Keep its JSON and PDF, then draw the workflow after the 
 The skill is the folder [`skills/workflow-project/`](skills/workflow-project/): its instructions,
 [`SKILL.md`](skills/workflow-project/SKILL.md), and its own drawing tool, so every agent draws the same PDF.
 
-**Version 0.6.2**
+**Version 0.6.3**
 
 ---
 
